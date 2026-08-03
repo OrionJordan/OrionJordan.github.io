@@ -24,22 +24,25 @@ In this section of the website we cover Zermelo-Frankel set theory, developed by
 
 [Move above to 'Foundation']
 
-- Basic Axioms and Operations
+- Axioms and Operations
   - Relationship between ZFC and FOL
   - Preview of Axioms               X
+  - Classes
 
-  - Axiom of Extension              X
-  - Set Operations
-  - Subsets       
+  - Axiom of Extension              X   
 
   - Axiom schema of Specification   X
   - The Empty Set                    X
-
+  - Set Operations
+  - Subsets    
+  
   - Axiom of Pairing                X
   - Axiom of Union                  X
   - Axiom of Powerset               X
   - Cartesian Sets                  X
+
   - Axiom of Regularity             X
+
 - Relations and Functions
 - Ordinal Numbers
 - Cardinal Numbers

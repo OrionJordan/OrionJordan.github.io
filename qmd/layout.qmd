@@ -29,6 +29,7 @@ The term being discussed will be [highlighted]{.definition} by applying `{.defin
 The key term will appear bold, and be colored `blue` in light mode, and `cyan` in dark mode.
 :::
 
+
 ## Tikz
 
 I use 'knitr', the engine for 'R' in order to render tikz images. Use `fig-ext: svg` for transparent backgrounds and svg outputs.
