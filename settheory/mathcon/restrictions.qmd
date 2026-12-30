@@ -1,0 +1,14 @@
+---
+title: "Restrictions and Extensions"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §8
+- Suppes, *Axiomatic Set Theory*, §3.4

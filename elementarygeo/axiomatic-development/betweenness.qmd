@@ -1,0 +1,474 @@
+---
+title: "Betweenness Properties"
+filters:
+  - diagram
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+This section covers basic properties of the betweenness predicate, closely following Chapter 3 of Schwabhäuser. 
+
+## Properties of Betweenness
+
+In Hilbert's system of geometry, he considered a point to be between a line segment if and only if said point was distinct from both endpoints of the segment. This is known as _strict_ betweenness.
+
+Tarski's axioms however use a non-strict betweenness predicate, allowing a point to lie on a segments endpoints and still be between them. We prove that here, showing betweenness always holds for the second and first endpoint of a segment.
+
+::: {.callout-note icon="false"}
+## Theorem 2.1 (Betweenness Identity)
+$$
+Babb
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+From Segment Construction $(A4)$ we have that 
+$$
+\exists c (Babc \land bc \equiv bb).
+$$
+
+By $(A3)$ we have $c = b$. Thus we have
+
+$$
+Babb.
+$$
+
+This proof is nearly identical to the proof of Theorem 1.6, just focusing on the betweenness conjunct.
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.2 (Betweenness Identity 2)
+
+$$
+Baab
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+Recall from Pasch's axiom $(A7)$ we have that 
+
+$$
+(Bapc \land Bbqc) \implies \exists x (Bpxb \land Bqxa).
+$$
+
+Applying Pasch to $Baaa$ and $Bbaa$ yields
+
+$$
+(Babb \land Bbbb) \implies \exists x (Bbxb \land Bbxa).
+$$
+
+By $(A6)$ we have that $Bbxb \implies x = b$. Since from our first betweenness identity we have $Babb$ and $Bbbb$, we have
+
+$$
+Bbbb \land Bbba.
+$$
+
+Thus we have $Bbba$, and since all of our variables were arbitrary we have $Baab$.
+:::
+
+Next we prove one of the most useful properties of the betweenness predicate, symmetry. The proof is identical to our previous one, just exchanging $Babb$ for the more general $Babc$. 
+
+::: {.callout-note icon="false"}
+## Theorem 2.3 (Betweenness Symmetry)
+
+$$
+Babc \implies Bcba
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+From Pasch's axiom (A7) we have
+
+$$
+(Babc \land Bbcc) \implies \exists x (Bbxb \land Bcxa).
+$$
+
+And from $(A6)$ we have $Bbxb \implies x = b$. We always have $Bbcc$ by our first betweenness identity, so we have
+
+$$
+Babc \implies Bbbb \land Bcba.
+$$
+
+Thus by conjunction elimination we have
+
+$$
+Babc \implies Bcba.
+$$
+
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.4 (Betweenness Equality)
+
+$$
+Babc \land Bbac \implies a = b
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+From Pasch's axiom (A7) we have
+
+$$
+Babc \land Bbac \implies \exists x (Bbxb \land Baxa).
+$$
+
+From $(A6)$ we have $Bbxb \implies x = b$ and $Baxa \implies x = a$. Since $x = a$ and $x = b$, we have $a = b$. Thus
+
+$$
+Babc \land Bbac \implies a = b.
+$$
+
+:::
+
+We now move on to betweenness predicates that can be inferred from two others.
+
+![Four points on a segment ordered $abcd$](../tikz/four-colinear.svg){.invert-dark width="60%" }
+
+Suppose we have four points $a,b,c,d$ in a line. We prove here all cases in which two of the four relations
+
+$$
+Babc \quad Bbcd \quad Bacd \quad Babd
+$$
+
+imply the remaining two relations. There exist a few different naming schemes for the following six theorems[^1], but here I use a three digit naming scheme. Theorem $2.5$ is named Betweenness $1-3-4$, since from two betweenness relations missing the first and third point, we can infer a betweenness relation missing the fourth.
+
+::: {.callout-note icon="false"}
+## Theorem 2.5 (Betweenness 1-3-4)
+
+$$
+Bbcd \land Babd \implies Babc
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+Swapping the order of the conjuncts, we have from Pasch's axiom
+
+$$
+Babd \land Bbcd \implies \exists x (Bbxb \land Bcxa).
+$$
+
+From $(A6)$ we have $Bbxb \implies x = b$, and thus $Bcba$. By Betweenness symmetry we then have
+
+$$
+Babc \land Bbac \implies Babc.
+$$
+
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.6 (Betweenness 2-4-1)
+
+$$
+Bacd \land Babc \implies Bbcd
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+Using betweenness symmetry, we have that $Babc \implies Bcba$. While the first relation is missing the fourth endpoint on our segment $abcd$, the new relation is missing the first endpoint on a new segment $dcba$. Similarly $Bacd \implies Bdca$, where $Bdca$ is missing the third endpoint on our segment $dcba$. Thus by Theorem $2.5$ we have
+
+$$
+Bcba \land Bdca \implies Bdcb.
+$$
+
+Which yields $Bbcd$ by symmetry.
+
+:::
+
+The above proof shows the advantage of the three digit naming scheme, as compared to less intuitive theorem names. 
+
+::: {.callout-note icon="false"}
+## Theorem 2.7 (Betweenness 1-4-2)
+
+$$
+Bbcd \land Babc \land b \not = c \implies Bacd
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+Here, we must have that $b \not = c$, or else our statements are always true by our betweenness identities. To begin, by Segment construction ($A4$) we have
+
+$$
+Bacx \land cx \equiv cd.
+$$
+
+Then by Betweenness $2-4-1$ we have $Bacx \land Babc \implies Bbcx$. Thus we have $Bbcx \land cx \equiv cd$. But we also have $Bbcd \land cd \equiv cd$ by our hypothesis and reflexivity of congruence.
+
+Since we have $b \not = c$ by our hypothesis, we have by the uniqueness of segment construction that $Bbcx \land cx \equiv cd$ and $Bbcd \land cd \equiv cd$ implies $x = d$. Since we had $Bacx$ from our first step, we have $Bacd$ as desired.
+
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.8 (Betweenness 1-3-2)
+
+$$
+Bbcd \land Babd \implies Bacd
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+Here we apply the law of the excluded middle on points $b$ and $c$, and use proof by cases.
+
+-------
+
+__Case 1:__ $b  = c$.
+
+If $b = c$ then we have $Babd \implies Bacd$ by substitution.
+
+__Case 2:__ $b \not = c$.
+
+If $b \not = c$ then we have to do slightly more work. We have $Bbcd \land Babd \implies Babc$ by Betweenness $1-3-4$. We now have $Bbcd \land Babc$. Since $b \not = c$ by hypothesis, we have 
+
+$$
+Bbcd \land Babc \land b \not = c \implies Bacd
+$$
+
+by Betweenness $1-4-2$. Thus we have $Bacd$ in both cases, completing our proof.
+
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.9 (Betweenness 2-4-3)
+
+$$
+Bacd \land Babc \implies Babd
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+We use the same method we used in Theorem $2.6$. We use symmetry on $Bacd$ and $Babc$ to obtain $Bdca$ and $Bcba$. We imagine the segment $dcba$, in which $Bdca$ is missing the third endpoint, and $Bcba$ is missing the first. Then by Betweenness $1-3-2$ we have
+
+$$
+Bcba \land Bdca \implies Bdba.
+$$
+
+Finally by symmetry we have $Bdba \implies Babd$, proving our theorem!
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 2.10 (Betweenness 1-4-3)
+
+$$
+Bbcd \land Babc \land b \not = c \implies Babd
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+By applying symmetry we have $Bdcb$ and $Bcba$. We imagine these relations to be missing the first and fourth endpoints of the segment $dcba$. Then by Betweenness $1-4-2$ we have
+
+$$
+Bcba \land Bdcb \land b \not = c \implies Bdba.
+$$
+
+Which gives us $Babd$ through symmetry.
+:::
+
+In a future section we explore cases in which we can only infer disjunction from two betweenness identities. 
+
+![The left figure is Theorem 2.11, while the right figure shows where we apply Pasch's axiom](../tikz/SSVS.svg){.invert-dark width="90%"}
+
+We now show a rather unrelated theorem, stating that a line segment drawn from two sides of a triangle intersects a line segment from the remaining side to the opposite vertex.
+
+::: {.callout-note icon="false"}
+## Theorem 2.11 (Side-Side-Vertex-Side)
+
+$$
+Babc \land Ba^\prime b^\prime c \land Bapa^\prime \implies \exists q ( Bpqc \land Bbqb^\prime )
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+We have $Bc b^\prime a^\prime$ from Betweenness symmetry, and Inner Pasch $(A7)$ implies
+
+$$
+Bapa^\prime \land Bc b^\prime a^\prime \implies \exists x ( Bpxc \land B b^\prime x a ).
+$$
+
+We then apply Pasch's axiom again to obtain
+
+$$
+Bb^\prime xa \land Bcba \implies \exists q ( Bxqc \land Bbqb^\prime ).
+$$
+
+Note that $pxqc$ all lie on the same segment. We have from Betweenness $1-3-2$ 
+
+$Bxqc \land Bpxc \implies Bpcq$. Thus we have that 
+
+$$
+Babc \land Ba^\prime b^\prime c \land Bapa^\prime \implies \exists q (Bpqc \land Bbqb^\prime).
+$$
+
+:::
+
+## Inner Five Segment Configuration
+
+We now introduce the Inner-Five-Segment-Configuration, denoted $\text{IFSC}$. (_Innere Fünf-Strecken-Konfiguration_ in Schwabhäuser)
+
+::: {.callout-note icon="false"}
+## Definition 
+
+The [Inner-Five-Segment-Configuration]{.definition} is an octonary (8-ary) predicate relating two triangles. It is defined
+
+\begin{align*}
+\text{IFSC} 
+\begin{pmatrix}
+a & b & c & d\\
+a^\prime & b^\prime & c^\prime & d^\prime
+\end{pmatrix} 
+\iff &Babc \land Ba^\prime b^\prime c^\prime \land ac \equiv a^\prime c^\prime \land\\
+
+&bc \equiv b^\prime c^\prime \land ad \equiv a^\prime d^\prime \land cd \equiv c^\prime d^\prime
+\end{align*}
+
+:::
+
+![A diagram of Inner-Five-Segment-Configuration](../tikz/IFSC-Example.svg){.invert-dark width="90%"}
+
+Here, we want to show that the _inner_ segments $bd$ and $b^\prime d^\prime$ are congruent. Unlike the case with outer segments, we do not need to assume that $a \not = b$. 
+
+::: {.callout-note icon="false"}
+## Theorem 2.12 (IFSC Congruence)
+
+$$
+\text{IFSC} 
+\begin{pmatrix}
+a & b & c & d\\
+a^\prime & b^\prime & c^\prime & d^\prime
+\end{pmatrix} \implies bd \equiv b^\prime d^\prime
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+We break the proof into two cases. The first is the degenerate case where $a = c$. In the second case, the idea is to extend the segments $bc$ and $b^\prime c^\prime$ to a point $e$ such that $ce \equiv c^\prime e^\prime$. Applying $OFSC$ twice then yields our desired congruence.
+
+![We apply OFSC twice in this theorem. First to obtain $ed \equiv e^\prime d^\prime$ (marked $\circ$), and then $bd \equiv b^\prime d^\prime$ (marked $\times$)](../tikz/IFSC-Proof.svg){.invert-dark width="100%"}
+
+-------
+
+__Case 1:__ $a = c$.
+
+If $a = c$ then we have $ac \equiv a^\prime c^\prime$ which gives $a^\prime = c^\prime$ by $(A3)$. Then we have $Baba$ and $B a^\prime b^\prime a^\prime$ which implies $a = b$ and $a^\prime = b^\prime$ from identity of betweenness $(A6)$. Thus $bd \equiv b^\prime d^\prime$.
+
+__Case 2:__ $a \not = c$.
+
+By Segment Construction $(A4)$ there exists a point $e$ such that
+
+$$
+Bace \land ce \equiv ac.
+$$
+
+We must have $c \not = e$, since otherwise $cc \equiv ac$, which would imply $a = c$ by $(A3)$. We apply $(A4)$ once more on the second triangle to obtain
+
+$$
+Ba^\prime c^\prime e^\prime \land c^\prime e^\prime \equiv ce.
+$$
+
+By congruence symmetry we have $ce \equiv c^\prime e^\prime$. Our hypothesis gives us $ac \equiv a^\prime c^\prime$, $ad \equiv a^\prime d^\prime$ and $cd \equiv c^\prime d^\prime$. Thus we have
+
+$$
+\text{OFSC} 
+\begin{pmatrix}
+a & c & e & d\\
+a^\prime & c^\prime & e^\prime & d^\prime
+\end{pmatrix}.
+$$
+
+Since $a \not = c$ we have $ed \equiv e^\prime d^\prime$ by the Five-Segment axiom $(A5)$.
+
+By Betweenness $2-4-1$ and symmetry we have that
+
+$$
+Bace \land Babc \implies Becb
+$$
+
+and 
+
+$$
+Ba^\prime c^\prime e^\prime \land Ba^\prime b^\prime c^\prime \implies Be^\prime c^\prime b^\prime.
+$$
+
+By our congruence commutativity theorems we have $ec \equiv e^\prime c^\prime$ and $cb \equiv c^\prime b^\prime$. Together with $ed \equiv e^\prime d^\prime$ and $cd \equiv c^\prime d^\prime$, we have
+
+$$
+\text{OFSC} 
+\begin{pmatrix}
+e & c & b & d\\
+e^\prime & c^\prime & b^\prime & d^\prime
+\end{pmatrix}.
+$$
+
+Since $e \not = c$, we have $bd \equiv b^\prime d^\prime$ by $(A5)$.
+
+Thus we have $bd \equiv b^\prime d^\prime$.
+:::
+
+This has been the longest proof so far. Our construction differs slightly from SST, using segment construction in order to prove the theorem in dimensionless geometry. Next, analogous to how the outer five-segment-configuration allows us to add segments, we show how the inner five-segment-configuration allows us to subtract segments.
+
+![Subtracting congruent parts from congruent segments preserves congruence.](../tikz/Segment-Subtraction.svg){.invert-dark width="90%"}
+
+::: {.callout-note icon="false"}
+## Theorem 2.13 (Segment Subtraction)
+
+$$
+(Babc \land Ba^\prime b^\prime c^\prime \land ac \equiv a^\prime c^\prime \land bc \equiv b^\prime c^\prime) \implies ab \equiv a^\prime b^\prime
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+We have $aa \equiv a^\prime a^\prime$ by Theorem 1.6 and $ca \equiv c^\prime a^\prime$ by rearranging a hypothesis. This yields
+
+$$
+\text{IFSC} 
+\begin{pmatrix}
+a & b & c & a\\
+a^\prime & b^\prime & c^\prime & a^\prime
+\end{pmatrix}.
+$$
+
+Thus by Theorem 2.12 we have $ba \equiv b^\prime a^\prime$ and by congruence commutativity $ab \equiv a^\prime b^\prime$.
+
+:::
+
+Now that we have this theorem, we could replace the conjunct $ac \equiv a^\prime c^\prime$ in the definition IFSC with $ab \equiv a^\prime b^\prime$, making the IFSC and OFSC predicates almost identical. We will hold off on this for now however, as in a future section we combine these two definitions into one overarching definition. 
+
+Next we take a look at how congruence and betweenness act over series of points.

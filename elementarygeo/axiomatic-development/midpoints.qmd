@@ -1,0 +1,8 @@
+---
+title: "Midpoints"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+

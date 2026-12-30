@@ -1,0 +1,14 @@
+---
+title: "Axiom schema of Replacement"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §19
+- Suppes, *Axiomatic Set Theory*, §7.1

@@ -1,0 +1,11 @@
+---
+title: "Connectivity of Betweenness"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+## Betweenness Connectivity
+
+## Colinearity Connectivity

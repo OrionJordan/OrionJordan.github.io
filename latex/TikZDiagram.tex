@@ -1,0 +1,24 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{intersections,calc,angles}
+
+\begin{document}
+\begin{tikzpicture}
+
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$q$] (B) at (1.5,1.5) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above right:$x$] (B2) at (4.25,1.125) {};
+
+
+  \draw (B) -- (B2);
+
+\node at ($(B)!0.5!(B2)$) [circle,fill=black, inner sep=1.0pt, label=above right:$a$] {};
+
+
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$b$] (B3) at (1.5,0.7) {};
+
+   \node[circle, fill=black, inner sep=1.0pt, label=above:$c$] (C) at (2.88,0.7) {};
+
+  \draw (B3) -- (C);
+\end{tikzpicture}
+\end{document}
+ 

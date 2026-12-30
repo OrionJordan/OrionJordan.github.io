@@ -103,6 +103,13 @@ body
     font-size: 14pt; /* Adjust the font size of math */
   }
 
+  /* Equations wider than the screen scroll sideways; ones that fit get no scroll bar */
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25em 0;
+  }
+
 
 /*-- Callouts -------------------------------------------------------------*/
 /* From https://github.com/tavareshugo/crit-quarto-ext
@@ -156,4 +163,44 @@ div.callout-hint.callout {
 }
 div.callout-hint.callout-style-default > .callout-header {
   background-color: #f9f9f8;
+}
+
+/* Dark mode images */
+
+body.quarto-dark img.invert-dark,
+body.quarto-dark svg.invert-dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+
+/*-- Table of contents on section intro pages ------------------------------*/
+/* Use: a ::: {.contents-list} div around a list of parts, with the chapters
+   of each part as a nested numbered list. */
+
+.contents-list > ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Parts */
+.contents-list > ul > li {
+  margin-bottom: 1.75rem;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* Chapters */
+.contents-list > ul > li > ol {
+  columns: 2 15rem;
+  column-gap: 2rem;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 0 0 2rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.45);
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.contents-list ol > li {
+  break-inside: avoid;
+  padding: 0.2rem 0 0.2rem 0.25rem;
 }

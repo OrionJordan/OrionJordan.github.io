@@ -1,0 +1,35 @@
+---
+title: "Content"
+subtitle: A collection of all content hosted on the site.
+page-layout: article
+anchor-sections: false
+search: false
+listing:
+  #- id: highschool
+  #  template: ../ejs/links.ejs
+  #   contents: 
+  #   - highschool.yml
+  - id: undergrad
+    template: ../ejs/links.ejs
+    contents: 
+      - undergrad.yml
+  - id: misc
+    template: ../ejs/links.ejs
+    contents: 
+      - misc.yml
+format:  
+  html:
+    page-layout: full
+    grid:
+      body-width:	1000px
+---
+
+## Undergraduate
+
+::: {#undergrad}
+:::
+
+## Miscellaneous
+
+::: {#misc}
+:::

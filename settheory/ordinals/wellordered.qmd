@@ -1,0 +1,14 @@
+---
+title: "Well-ordered Sets"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §17
+- Suppes, *Axiomatic Set Theory*, §7.4

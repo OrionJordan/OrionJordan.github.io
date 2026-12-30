@@ -1,0 +1,34 @@
+\begin{tikzpicture}
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a$] (A) at (0,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$b$] (B) at (1.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$c$] (C) at (3.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$e$] (E) at (7,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$d$] (D) at (2.3,3) {};
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a^\prime$] (A2) at (8.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$b^\prime$] (B2) at (10,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$c^\prime$] (C2) at (12,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$e^\prime$] (E2) at (15.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$d^\prime$] (D2) at (10.8,3) {};
+
+  % ce is a copy of ac; ed (circle) is inferred first, then bd (cross)
+  \draw (A) -- (D) node [midway, sloped] {$\mid$};
+  \draw (A) -- (B);
+  \draw (B) -- (C) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw (C) -- (E) node [midway, sloped] {$\parallel$};
+  \draw (C) -- (D) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw[|-|] (0,-0.8) -- (3.5,-0.8) node [midway, sloped] {$\parallel$};
+  \draw[dashed] (D) -- (E) node [midway, sloped] {$\circ$};
+  \draw[dashed] (B) -- (D) node [midway, sloped] {$\times$};
+
+  \draw (A2) -- (D2) node [midway, sloped] {$\mid$};
+  \draw (A2) -- (B2);
+  \draw (B2) -- (C2) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw (C2) -- (E2) node [midway, sloped] {$\parallel$};
+  \draw (C2) -- (D2) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw[|-|] (8.5,-0.8) -- (12,-0.8) node [midway, sloped] {$\parallel$};
+  \draw[dashed] (D2) -- (E2) node [midway, sloped] {$\circ$};
+  \draw[dashed] (B2) -- (D2) node [midway, sloped] {$\times$};
+
+\end{tikzpicture}

@@ -1,3 +1,19 @@
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Not ready to publish yet (also excluded in _quarto.yml)
+/elementarygeo/irreversible/
+/elementarygeo/hyperbolic/
+/docs/elementarygeo/irreversible/
+/docs/elementarygeo/hyperbolic/
+
+# LaTeX logs
+/*.log
+
+# LaTeX build files
+/latex/*.aux
+/latex/*.dvi
+/latex/*.fdb_latexmk
+/latex/*.fls
+/latex/*.log

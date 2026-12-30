@@ -1,0 +1,14 @@
+---
+title: "Bounds and Special Elements"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §14
+- Suppes, *Axiomatic Set Theory*, §3.2

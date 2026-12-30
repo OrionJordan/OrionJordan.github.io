@@ -1,0 +1,14 @@
+---
+title: "Cantor's Theorem"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §23
+- Suppes, *Axiomatic Set Theory*, §4.1

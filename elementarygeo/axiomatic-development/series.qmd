@@ -1,0 +1,65 @@
+---
+title: "Congruence and Betweenness on a Series of Points"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+This section covers the parts of Chapter 3 and Chapter 4 relating to Congruence and Betweenness on a series of points.
+
+## Betweenness on a Series of Points
+
+It may occasionally be useful to express the relation of four points ordered on a segment (the configuration implied by the previous six theorems.) We can define betweenness predicates of arbitrary 'length' as follows.
+
+::: {.callout-note icon="false"}
+## Definition schema 
+
+Betweenness on $n$ points, labeled [$B_n$]{.definition} is an n-ary predicate defined
+
+$$
+B_n a_1a_2\dots a_n \iff \bigwedge_{1 \leq i < j < k \leq n } Ba_ia_ja_k.
+$$
+
+:::
+
+We must be careful however, as this is not a definition in first-order logic! Elementary geometry has no ability to reason about arbitrary series of points, and thus we call the above a _definition schema_. Below we will define $B_4$ explicitly.
+
+::: {.callout-note icon="false"}
+## Definition
+
+Betweenness on $4$ points, labeled [$B_4$]{.definition} is an 4-ary predicate defined
+
+$$
+B_4 abcd \iff Babc \land Bbcd \land Bacd \land Babd
+$$
+
+:::
+
+::: {.callout-note icon="false"}
+## Theorem 3.1 (Betweenness Symmetry on four points)
+
+$$
+B_4 abcd \implies B_4 dcba
+$$
+
+:::
+
+::: {.callout-tip icon="false" collapse="true"}
+## Proof
+
+We can apply symmetry to each of the four conjugates making up the definition of $Babcd$ yielding $Bcba \land Bdcb \land Bdca \land Bdba$. Thus we have by definition $Bdcba$.
+:::
+
+While we have only proved that $B_4$ is symmetric, the above argument works for any arbitrary $B_n$ and could be considered a _theorem schema_ or a _metatheorem_. These types of theorems cannot be proved in first-order logic alone and need a metatheory, hence the name metatheorem.
+
+::: {.callout-note icon="false"}
+## Metatheorem 3.1 (Betweenness Symmetry on four points)
+
+$$
+B_4 abcd \implies B_4 dcba
+$$
+
+:::
+
+## Congruence on a Series of Points

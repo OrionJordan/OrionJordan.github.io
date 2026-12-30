@@ -1,0 +1,33 @@
+---
+title: "Elementary Geometry"
+format:
+  html:
+    toc: false
+    html-math-method: katex
+---
+
+Elementary Geometry is the portion of Euclidean Geometry which can be established without any set-theoretic devices. Here we look at the axiomatic development of Elementary Geometry along wi
+
+## Table of Contents
+
+::: {.contents-list}
+
+- Introduction
+  1. History
+  1. Elementary Geometry as a First-order Theory
+  1. The Axioms
+- Axiomatic Development
+  1. Congruence Properties
+  1. Betweenness Properties
+  1. Congruence and Betweenness on a Series of Points
+  1. Colinearity
+  1. Connectivity of Betweenness
+  1. Segment Comparison
+  1. Rays
+  1. Midpoints
+  1. Orthogonality
+  1. Same Side and Opposite Side
+- Metalogical Properties
+- Appendix A: Theorems of Schwabhäuser
+
+:::

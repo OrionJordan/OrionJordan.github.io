@@ -1,0 +1,14 @@
+---
+title: "Operations on Relations"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §10
+- Suppes, *Axiomatic Set Theory*, §3.1

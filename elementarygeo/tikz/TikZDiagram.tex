@@ -1,0 +1,57 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{intersections,calc,angles}
+
+\begin{document}
+\begin{tikzpicture}
+    \draw[name path=circle] (0,0) circle (2cm);
+
+    \node[circle, fill=black, inner sep=0.5pt, label=45:$q$] (Q) at (30:2) {};
+    \node[circle, fill=black, inner sep=0.5pt, label=left:$p$] (P) at (170:2) {};
+
+    \draw[name path=qp] (Q) -- (P) coordinate[midway] (M);
+
+    \node[circle, fill=black, inner sep=0.5pt, label=above:$c$] (C) at (70:2) {};
+
+    \path[name path=cm] (C) -- ($(C)!3!(M)$);
+    \path [name intersections={of=cm and circle, by=D}];
+
+    \draw (C) -- (D);
+    \node[circle, fill=black, inner sep=0.5pt, label=below left:$d$] at (D) {};
+
+    \node[circle, fill=black, inner sep=0.5pt, label=below right:$b$] (B) at (320:2) {};
+    
+    \path[name path=bm] (B) -- ($(B)!3!(M)$);
+    \path [name intersections={of=bm and circle, by=A}];
+
+    \draw (B) -- (A);
+    \node[circle, fill=black, inner sep=0.5pt, label=above left:$a$] at (A) {};
+
+    \draw[name path=ad] (A) -- (D);
+    \draw[name path=bc] (B) -- (C);
+
+    \path [name intersections={of=ad and qp, by=X}];
+    \node[circle, fill=black, inner sep=0.5pt, label=above left:$x$] at (X) {};
+    
+    \path [name intersections={of=bc and qp, by=Y}];
+    \node[circle, fill=black, inner sep=0.5pt, label=above right:$y$] at (Y) {};
+
+    \node[circle, fill=black, inner sep=0.5pt, label={[label distance=0.1cm] above:$m$}] at (M) {};
+
+    \pic [draw] {angle = A--M--X};
+    \pic [draw] {angle = B--M--Y};
+    \pic [draw] {angle = Y--M--C};
+    \pic [draw, angle radius=6mm] {angle = Y--M--C};
+    \pic [draw] {angle = X--M--D};
+    \pic [draw, angle radius=6mm] {angle = X--M--D};
+    \pic [draw, angle radius=5mm] {angle = M--D--A};
+    \pic [draw, angle radius=6mm] {angle = M--D--A};
+    \pic [draw, angle radius=7mm] {angle = M--D--A};
+    \pic [draw, angle radius=5mm] {angle = C--B--M};
+    \pic [draw, angle radius=6mm] {angle = C--B--M};
+    \pic [draw, angle radius=7mm] {angle = C--B--M};
+    
+
+\end{tikzpicture}
+\end{document}
+

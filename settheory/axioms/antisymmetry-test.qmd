@@ -1,0 +1,305 @@
+---
+title: "Antisymmetry Proof Styles (Test)"
+draft: true
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+A scratch page comparing ways to write the proof of Antisymmetry of Subsets. Every proof box is left open so they can be compared. Delete this file when done.
+
+::: {.callout-note icon="false"}
+## Theorem (Antisymmetry of Subsets)
+
+Two sets are equal if and only if $A \subseteq B$ and $B \subseteq A$.
+
+$$
+A = B \iff ( A \subseteq B \land B \subseteq A )
+$$
+
+:::
+
+## Current version
+
+::: {.callout-tip icon="false"}
+## Proof
+
+$(\implies)$ We start by proving the forward direction. Suppose $A = B$. Then by the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl} we have
+
+$$
+\forall x (x \in A \iff x \in B).
+$$
+
+Splitting this biconditional into its two implications gives
+
+$$
+\forall x (x \in A \implies x \in B) \quad \text{and} \quad \forall x (x \in B \implies x \in A),
+$$
+
+and so by the [definition of a subset](subsets.qmd#set-subset-1){.knowl} we have $A \subseteq B$ and $B \subseteq A$.
+
+--------------
+
+$(\impliedby)$ For the other direction, suppose $A \subseteq B$ and $B \subseteq A$. Then by the [definition of a subset](subsets.qmd#set-subset-1){.knowl} we have
+
+$$
+\forall x (x \in A \implies x \in B) \quad \text{and} \quad \forall x (x \in B \implies x \in A).
+$$
+
+Combining these two implications gives
+
+$$
+\forall x (x \in A \iff x \in B),
+$$
+
+and so by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl} we have $A = B$.
+:::
+
+## Idea 1: Chain of equivalences
+
+Every step holds in both directions, so a single chain proves the whole theorem.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+Each step below holds in both directions, so the chain proves the theorem at once.
+
+\begin{align*}
+A = B &\iff \forall x\,(x \in A \iff x \in B) && \text{Extensionality and its converse} \\
+&\iff \forall x\,(x \in A \implies x \in B) \land \forall x\,(x \in B \implies x \in A) && \text{Splitting the biconditional} \\
+&\iff A \subseteq B \land B \subseteq A && \text{Definition of a subset}
+\end{align*}
+
+The first step uses both the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl} and its [converse](extension.qmd#set-ext-2){.knowl}.
+:::
+
+## Idea 2: Reuse Reflexivity for the forward direction
+
+::: {.callout-tip icon="false"}
+## Proof
+
+If $A = B$, then since $A \subseteq A$ by [Reflexivity of Subsets](subsets.qmd#set-subset-2){.knowl}, substituting $B$ for either $A$ gives $A \subseteq B$ and $B \subseteq A$.
+
+Now suppose $A \subseteq B$ and $B \subseteq A$. By the [definition of a subset](subsets.qmd#set-subset-1){.knowl}, for every $x$ we have $x \in A \implies x \in B$ and $x \in B \implies x \in A$, so
+
+$$
+\forall x\,(x \in A \iff x \in B),
+$$
+
+and $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::
+
+## Idea 3: Step-and-reason tables
+
+::: {.callout-tip icon="false"}
+## Proof
+
+**($\implies$)**
+
+| | Statement | Reason |
+|:-:|:--|:--|
+| 1 | $A = B$ | Hypothesis |
+| 2 | $\forall x\,(x \in A \iff x \in B)$ | [Converse of Extensionality](extension.qmd#set-ext-2){.knowl}, 1 |
+| 3 | $\forall x\,(x \in A \implies x \in B)$ | Logic, 2 |
+| 4 | $\forall x\,(x \in B \implies x \in A)$ | Logic, 2 |
+| 5 | $A \subseteq B \land B \subseteq A$ | [Definition of subset](subsets.qmd#set-subset-1){.knowl}, 3, 4 |
+
+**($\impliedby$)**
+
+| | Statement | Reason |
+|:-:|:--|:--|
+| 1 | $A \subseteq B \land B \subseteq A$ | Hypothesis |
+| 2 | $\forall x\,(x \in A \implies x \in B)$ | [Definition of subset](subsets.qmd#set-subset-1){.knowl}, 1 |
+| 3 | $\forall x\,(x \in B \implies x \in A)$ | [Definition of subset](subsets.qmd#set-subset-1){.knowl}, 1 |
+| 4 | $\forall x\,(x \in A \iff x \in B)$ | Logic, 2, 3 |
+| 5 | $A = B$ | [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}, 4 |
+:::
+
+## Idea 4: Side-by-side directions
+
+On a narrow screen the two columns stack.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+::: {layout-ncol=2}
+
+::: {}
+**($\implies$)** Suppose $A = B$. By the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl},
+
+$$
+\forall x\,(x \in A \iff x \in B),
+$$
+
+so each implication holds and $A \subseteq B$, $B \subseteq A$.
+:::
+
+::: {}
+**($\impliedby$)** Suppose $A \subseteq B$ and $B \subseteq A$. Both implications hold, so
+
+$$
+\forall x\,(x \in A \iff x \in B),
+$$
+
+and $A = B$ by [Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::
+
+:::
+:::
+
+## Idea 5: Tidied current version
+
+Same structure as now, but each direction is two sentences and one display.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+$(\implies)$ Suppose $A = B$. By the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl} we have $\forall x\,(x \in A \iff x \in B)$, and splitting the biconditional gives
+
+$$
+\forall x\,(x \in A \implies x \in B) \quad \text{and} \quad \forall x\,(x \in B \implies x \in A),
+$$
+
+which are $A \subseteq B$ and $B \subseteq A$ by the [definition of a subset](subsets.qmd#set-subset-1){.knowl}.
+
+$(\impliedby)$ Suppose $A \subseteq B$ and $B \subseteq A$. The same two implications hold by the [definition of a subset](subsets.qmd#set-subset-1){.knowl}, and combining them gives
+
+$$
+\forall x\,(x \in A \iff x \in B),
+$$
+
+so $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::
+
+## Idea 6: Element chasing ("let $x$ be arbitrary")
+
+The classic textbook style: work with a single arbitrary element instead of quantified formulas.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+$(\implies)$ Suppose $A = B$ and let $x$ be arbitrary. If $x \in A$, then $x \in B$ by the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl}, so $A \subseteq B$. The same argument with $A$ and $B$ swapped gives $B \subseteq A$.
+
+$(\impliedby)$ Suppose $A \subseteq B$ and $B \subseteq A$, and let $x$ be arbitrary. If $x \in A$ then $x \in B$, since $A \subseteq B$. If $x \in B$ then $x \in A$, since $B \subseteq A$. Hence $x \in A \iff x \in B$, and since $x$ was arbitrary, $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::
+
+## Idea 7: Tabs for each direction
+
+The reader clicks between directions, so only one is on screen at a time.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+::: {.panel-tabset}
+
+### Forward ($\implies$)
+
+Suppose $A = B$. By the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl},
+
+$$
+\forall x\,(x \in A \iff x \in B).
+$$
+
+Splitting the biconditional gives both implications, which are $A \subseteq B$ and $B \subseteq A$ by the [definition of a subset](subsets.qmd#set-subset-1){.knowl}.
+
+### Reverse ($\impliedby$)
+
+Suppose $A \subseteq B$ and $B \subseteq A$. By the [definition of a subset](subsets.qmd#set-subset-1){.knowl} both implications hold, so
+
+$$
+\forall x\,(x \in A \iff x \in B),
+$$
+
+and $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+
+:::
+:::
+
+## Idea 8: Fitch-style natural deduction
+
+Each direction is a subproof with its own assumption bar, ending in biconditional introduction. Matches the logic section of the site.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+$$
+\begin{array}{l}
+\begin{array}{r|ll}
+1 & A = B & \text{Assumption} \\ \hline
+2 & \forall x\,(x \in A \iff x \in B) & \text{Converse of Ext., } 1 \\
+3 & A \subseteq B \land B \subseteq A & \text{Def. of } \subseteq,\ 2
+\end{array} \\[1.2em]
+\begin{array}{r|ll}
+4 & A \subseteq B \land B \subseteq A & \text{Assumption} \\ \hline
+5 & \forall x\,(x \in A \iff x \in B) & \text{Def. of } \subseteq,\ 4 \\
+6 & A = B & \text{Extensionality, } 5
+\end{array} \\[1.2em]
+\begin{array}{rll}
+7 & A = B \iff (A \subseteq B \land B \subseteq A) & {\iff}\text{I},\ 1\text{–}3,\ 4\text{–}6
+\end{array}
+\end{array}
+$$
+
+References: [Converse of Extensionality](extension.qmd#set-ext-2){.knowl}, [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}, [definition of a subset](subsets.qmd#set-subset-1){.knowl}.
+:::
+
+## Idea 9: Underbraces, unpacking the definitions
+
+A one-display proof: the braces show what each side means, and the two meanings are visibly the same.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+Unpacking both sides of the theorem,
+
+$$
+\underbrace{A = B}_{\forall x\,(x \in A \iff x \in B)}
+\quad \iff \quad
+\underbrace{A \subseteq B}_{\forall x\,(x \in A \implies x \in B)}
+\;\land\;
+\underbrace{B \subseteq A}_{\forall x\,(x \in B \implies x \in A)}.
+$$
+
+The left brace holds by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl} and its [converse](extension.qmd#set-ext-2){.knowl}; the right braces are the [definition of a subset](subsets.qmd#set-subset-1){.knowl}. The two bottom rows say the same thing, since a biconditional is exactly a pair of implications.
+:::
+
+## Idea 10: Proof idea first, details folded
+
+A one-line idea is always visible; the full argument sits in a nested fold for readers who want it.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+**Idea.** Both sides say exactly that $A$ and $B$ have the same elements.
+
+::: {.callout-tip icon="false" collapse="true" appearance="minimal"}
+## Details
+
+$(\implies)$ If $A = B$, the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl} gives $\forall x\,(x \in A \iff x \in B)$. Each half of the biconditional is one of $A \subseteq B$ and $B \subseteq A$.
+
+$(\impliedby)$ If $A \subseteq B$ and $B \subseteq A$, the two implications combine into $\forall x\,(x \in A \iff x \in B)$, so $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::
+:::
+
+## Idea 11: Numbered equations, written once
+
+The two implications are written once with numbers, and both directions refer back to them, the way a paper would.
+
+::: {.callout-tip icon="false"}
+## Proof
+
+By the [definition of a subset](subsets.qmd#set-subset-1){.knowl}, $A \subseteq B$ and $B \subseteq A$ say respectively
+
+$$
+\forall x\,(x \in A \implies x \in B)
+$$ {#eq-antisym-ab}
+
+$$
+\forall x\,(x \in B \implies x \in A).
+$$ {#eq-antisym-ba}
+
+$(\implies)$ If $A = B$, the [Converse of Extensionality](extension.qmd#set-ext-2){.knowl} gives $\forall x\,(x \in A \iff x \in B)$, whose two halves are ([-@eq-antisym-ab]) and ([-@eq-antisym-ba]).
+
+$(\impliedby)$ If ([-@eq-antisym-ab]) and ([-@eq-antisym-ba]) hold, they combine into $\forall x\,(x \in A \iff x \in B)$, so $A = B$ by the [Axiom of Extensionality](extension.qmd#set-ext-1){.knowl}.
+:::

@@ -1,0 +1,42 @@
+\begin{tikzpicture}
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a$] (A) at (0,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$p$] (P) at (2.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a^\prime$] (A2) at (5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$c$] (C) at (3,3) {};
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a$] (A3) at (7,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$p$] (P2) at (9.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a^\prime$] (A4) at (12,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$c$] (C2) at (10,3) {};
+
+  \draw (A) -- (1.94,1.94) -- (C);
+  \draw (A3) -- (C2);
+  \draw (A) -- (P);
+  \draw (A3) -- (P2);
+  \draw (P) -- (A2);
+  \draw (P2) -- (A4);
+  \draw (P) -- (C);
+  \draw (P2) -- (C2);
+  \draw (C) -- (A2);
+  \draw (C2) -- (A4);
+
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$b$] (B) at (1.5,1.5) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above right:$b^\prime$] (B2) at (4.25,1.125) {};
+
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$b$] (B3) at (8.5,1.5) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above right:$b^\prime$] (B4) at (11.25,1.125) {};
+
+  \draw (B) -- (B2);
+  \draw (B3) -- (B4);
+
+\node at (intersection of 1.5,1.5--4.25,1.125 and 2.5,0--3,3) [circle,fill=black, inner sep=1.0pt, label=above right:$q$] {};
+
+\node at (intersection of 8.5,1.5--11.25,1.125 and 9.5,0--10,3) [circle,fill=black, inner sep=1.0pt, label=above right:$q$] {};
+
+  \draw[dashed] (A3) -- (B4);
+
+\node at (intersection of 7,0--11.25,1.125 and 9.5,0--10,3) [circle,fill=black, inner sep=1.0pt, label=below right:$x$] {};
+
+\end{tikzpicture}
+

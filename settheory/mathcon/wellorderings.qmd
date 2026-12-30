@@ -1,0 +1,13 @@
+---
+title: "Well-orderings"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Suppes, *Axiomatic Set Theory*, §3.2

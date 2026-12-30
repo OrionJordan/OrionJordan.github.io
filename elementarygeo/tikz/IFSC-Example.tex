@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a$] (A) at (0,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$b$] (B) at (2.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$c$] (C) at (6,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$d$] (D) at (4,3) {};
+
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$a^\prime$] (A2) at (8,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$b^\prime$] (B2) at (10.5,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=below:$c^\prime$] (C2) at (14,0) {};
+    \node[circle, fill=black, inner sep=1.0pt, label=above:$d^\prime$] (D2) at (12,3) {};
+
+  \draw (A) -- (D) node [midway, sloped] {$\mid$};
+  \draw (A2) -- (D2) node [midway, sloped] {$\mid$};
+  \draw (A) -- (B);
+  \draw (A2) -- (B2);
+  % ac is the whole segment, so its mark goes on a bar below the line
+  \draw[|-|] (0,-0.8) -- (6,-0.8) node [midway, sloped] {$\parallel$};
+  \draw[|-|] (8,-0.8) -- (14,-0.8) node [midway, sloped] {$\parallel$};
+  \draw (B) -- (C) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw (B2) -- (C2) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw (D) -- (C) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw (D2) -- (C2) node [midway, sloped] {$\mid \kern-0.25ex \mid \kern-0.25ex \mid \kern-0.25ex \mid$};
+  \draw[dashed] (B) -- (D) node [midway, sloped] {$\times$};
+  \draw[dashed] (B2) -- (D2) node [midway, sloped] {$\times$};
+
+\end{tikzpicture}

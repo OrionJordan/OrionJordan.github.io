@@ -1,0 +1,14 @@
+---
+title: "Burali-Forti Paradox"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §20
+- Suppes, *Axiomatic Set Theory*, §1.4, 5.1

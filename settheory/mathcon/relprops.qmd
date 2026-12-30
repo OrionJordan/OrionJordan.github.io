@@ -1,0 +1,14 @@
+---
+title: "Properties of Relations"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+*Test page: this section has not been written yet.*
+
+## Sources
+
+- Halmos, *Naive Set Theory*, §7
+- Suppes, *Axiomatic Set Theory*, §3.2

@@ -1,0 +1,29 @@
+---
+title: "Elementary Geometry as a First-order Theory"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+Tarskis' axioms provide a system for Euclidean Geometry as a direct first-order theory, not having an underlying set theory. While this does have some limitations it provides a lot of advantages as well, most notably that Elementary Geometry is _complete_[^1]
+
+## Primitive notions and Signature
+
+We shall start by looking at the primitive notions and signature of Tarski's geometry, of which we have only three.
+
+The first are _points_. In Tarskis' axiomatization, the only objects in the universe are points. This is similar to how every object in set theory is a set.
+
+We also have two primitive relations,
+
+- _Betweenness_, a triadic (3-ary) relation denoted $Babc$, and
+
+- _Congruence_, a tetradic (4-ary) relation denoted $ab \equiv cd$.
+
+The betweenness relation $Babc$ says that the point $b$ is 'between' $a$ and $c$. This relation is used to make _affine_ statements, like statements concerning parallelism.
+
+The congruence relation $ab \equiv cd$ says that the 'distance' between points $a$ and $b$ and the distance between points $c$ and $d$ are equal. This relation captures the _metric_ aspect of geometry, and is used to make statements of angels and distance.
+
+We may now begin examining the axioms!
+
+[^1]: A _complete_ axiom system is one where every statement is either provably true or provably false.

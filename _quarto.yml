@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: docs
+  # Not ready to publish: also listed in .gitignore, and commented out in the sidebar below
+  render:
+    - "*.qmd"
+    - "!elementarygeo/irreversible/"
+    - "!elementarygeo/hyperbolic/"
 
 website:
   page-navigation: true
@@ -13,97 +18,228 @@ website:
     search: true
     left:
       - text: "Content"
-        href: "./qmd/content/index.qmd"
+        href: "./content/index.qmd"
 
 
   sidebar:
     - title: "graph"
       contents:
-      - "./qmd/graph/GraphTheory.qmd"
+      - "./graph/GraphTheory.qmd"
       - section: "**Introduction**"
         contents:
-        - "./qmd/graph/intro/graphs.qmd"
+        - "./graph/intro/graphs.qmd"
 
     - title: "integral"
       contents:
-      - "./qmd/integral/intro.qmd"
+      - "./integral/intro.qmd"
       - section: "**Explicit Integrals**"
         contents:
-        - "./qmd/integral/explicit/fundamentals.qmd"
-        - "./qmd/integral/explicit/logexp.qmd"
-        - "./qmd/integral/explicit/powerrule.qmd"
-        - "./qmd/integral/explicit/trigfunc.qmd"
+        - "./integral/explicit/fundamentals.qmd"
+        - "./integral/explicit/logexp.qmd"
+        - "./integral/explicit/powerrule.qmd"
+        - "./integral/explicit/trigfunc.qmd"
       - section: "**General Methods**"
         contents:
-        - "./qmd/integral/gen/substitution.qmd"
-        - "./qmd/integral/gen/intpart.qmd"
-        - "./qmd/integral/gen/decomp.qmd"
+        - "./integral/gen/substitution.qmd"
+        - "./integral/gen/intpart.qmd"
+        - "./integral/gen/decomp.qmd"
       - section: "**Specialized Methods**"
         contents:
-        - "./qmd/integral/spec/trigident.qmd"
-        - "./qmd/integral/spec/trigsub.qmd"
-        - "./qmd/integral/spec/complete.qmd"
-        - "./qmd/integral/spec/weirstrass.qmd"
+        - "./integral/spec/trigident.qmd"
+        - "./integral/spec/trigsub.qmd"
+        - "./integral/spec/complete.qmd"
+        - "./integral/spec/weirstrass.qmd"
 
     - title: "Logic"
       contents:
-      - "./qmd/logic/intro.qmd"
+      - "./logic/intro.qmd"
       - section: "**Formal systems**"
         contents:
-        - "./qmd/logic/formal-systems/formal-language.qmd"
+        - "./logic/formal-systems/formal-language.qmd"
 
     - title: "Abstract Algebra"
       contents:
-      - "./qmd/abstract/intro.qmd"
+      - "./abstract/intro.qmd"
       - section: "**Prerequisites**"
         contents:
-        - "./qmd/abstract/prereq/functions.qmd"
-        - "./qmd/abstract/prereq/relations.qmd"
+        - "./abstract/prereq/functions.qmd"
+        - "./abstract/prereq/relations.qmd"
       - section: "**Introduction into Groups**"
         contents:
-        - "./qmd/abstract/intro-to-groups/definitions.qmd"
-        - "./qmd/abstract/intro-to-groups/groups.qmd"
+        - "./abstract/intro-to-groups/definitions.qmd"
+        - "./abstract/intro-to-groups/groups.qmd"
 
     - title: "Real Analysis"
       contents:
-      - "./qmd/realanal/intro.qmd"
+      - "./realanal/intro.qmd"
       - section: "Construction"
-        href: "./qmd/realanal/construction.qmd"
+        href: "./realanal/construction.qmd"
         contents:
-        - "./qmd/realanal/construction/motivation.qmd"
-        - "./qmd/realanal/construction/axions.qmd"
+        - "./realanal/construction/motivation.qmd"
+        - "./realanal/construction/axions.qmd"
       - section: "Sequences"
-        href: "./qmd/realanal/sequences.qmd"
+        href: "./realanal/sequences.qmd"
         contents:
-        - "./qmd/realanal/sequences/definition.qmd"
-        - "./qmd/realanal/sequences/convergence.qmd"
-        - "./qmd/realanal/sequences/limittheo.qmd"
-        - "./qmd/realanal/sequences/mono-cauchy.qmd"
-        - "./qmd/realanal/sequences/subsequences.qmd"
+        - "./realanal/sequences/definition.qmd"
+        - "./realanal/sequences/convergence.qmd"
+        - "./realanal/sequences/limittheo.qmd"
+        - "./realanal/sequences/mono-cauchy.qmd"
+        - "./realanal/sequences/subsequences.qmd"
       - section: "Limits and Continuity"
-        href: "./qmd/realanal/limits-cont.qmd"
+        href: "./realanal/limits-cont.qmd"
         contents:
-        - "./qmd/realanal/limits-cont/funclim.qmd"
-        - "./qmd/realanal/limits-cont/cont-func.qmd"
-        - "./qmd/realanal/limits-cont/cont-func-prop.qmd"
-        - "./qmd/realanal/limits-cont/uniform-continuity.qmd"
+        - "./realanal/limits-cont/funclim.qmd"
+        - "./realanal/limits-cont/cont-func.qmd"
+        - "./realanal/limits-cont/cont-func-prop.qmd"
+        - "./realanal/limits-cont/uniform-continuity.qmd"
       - section: "Differentiation"
-        href: "./qmd/realanal/differentiation.qmd"
+        href: "./realanal/differentiation.qmd"
         contents:
-        - "./qmd/realanal/differentiation/derivatives.qmd"
-        - "./qmd/realanal/differentiation/mvt.qmd"
-        - "./qmd/realanal/differentiation/lhospital.qmd"
-        - "./qmd/realanal/differentiation/taylor.qmd"
+        - "./realanal/differentiation/derivatives.qmd"
+        - "./realanal/differentiation/mvt.qmd"
+        - "./realanal/differentiation/lhospital.qmd"
+        - "./realanal/differentiation/taylor.qmd"
       - section: "Integration"
-        href: "./qmd/realanal/integration.qmd"
+        href: "./realanal/integration.qmd"
         contents:
-        - "./qmd/realanal/integration/riemann.qmd"
-        - "./qmd/realanal/integration/riemannprop.qmd"
-        - "./qmd/realanal/integration/fundcalc.qmd"
+        - "./realanal/integration/riemann.qmd"
+        - "./realanal/integration/riemannprop.qmd"
+        - "./realanal/integration/fundcalc.qmd"
       - section: "Infinite Series"
-        href: "./qmd/realanal/infinite-series.qmd"
+        href: "./realanal/infinite-series.qmd"
         contents:
-        - "./qmd/realanal/infinite-series/converge.qmd"
+        - "./realanal/infinite-series/converge.qmd"
+
+    - title: "Set Theory"
+      contents:
+      - "./settheory/intro.qmd"
+      - section: "**Axioms and Operations**"
+        contents:
+        - "./settheory/axioms/extension.qmd"
+        - "./settheory/axioms/subsets.qmd"
+        - "./settheory/axioms/specification.qmd"
+        - "./settheory/axioms/individuals.qmd"
+        - "./settheory/axioms/emptyset.qmd"
+        - "./settheory/axioms/pair.qmd"
+        - "./settheory/axioms/union.qmd"
+        - "./settheory/axioms/intersect.qmd"
+        - "./settheory/axioms/complements.qmd"
+        - "./settheory/axioms/symdiff.qmd"
+        - "./settheory/axioms/abstraction.qmd"
+        - "./settheory/axioms/families.qmd"
+        - "./settheory/axioms/powerset.qmd"
+        - "./settheory/axioms/orders.qmd"
+        - "./settheory/axioms/cartesianprod.qmd"
+        - "./settheory/axioms/regularity.qmd"
+        - "./settheory/axioms/summary.qmd"
+      - section: "**Relations and Functions**"
+        contents:
+        - "./settheory/mathcon/relations.qmd"
+        - "./settheory/mathcon/relops.qmd"
+        - "./settheory/mathcon/relprops.qmd"
+        - "./settheory/mathcon/equivalence.qmd"
+        - "./settheory/mathcon/orderings.qmd"
+        - "./settheory/mathcon/bounds.qmd"
+        - "./settheory/mathcon/segments.qmd"
+        - "./settheory/mathcon/wellorderings.qmd"
+        - "./settheory/mathcon/functions.qmd"
+        - "./settheory/mathcon/restrictions.qmd"
+        - "./settheory/mathcon/families.qmd"
+        - "./settheory/mathcon/inverses.qmd"
+      - section: "**Natural Numbers**"
+        contents:
+        - "./settheory/axioms/natural.qmd"
+        - "./settheory/natural/induction.qmd"
+        - "./settheory/natural/peano.qmd"
+        - "./settheory/natural/transitive.qmd"
+        - "./settheory/natural/recursion.qmd"
+        - "./settheory/natural/arithmetic.qmd"
+        - "./settheory/natural/ordering.qmd"
+        - "./settheory/natural/sequences.qmd"
+      - section: "**Equinumerosity**"
+        contents:
+        - "./settheory/cardinality/equinum.qmd"
+        - "./settheory/cardinality/equinumarth.qmd"
+        - "./settheory/cardinality/equinum-order.qmd"
+        - "./settheory/cardinality/cantor.qmd"
+        - "./settheory/cardinality/finite.qmd"
+        - "./settheory/cardinality/finiteness.qmd"
+        - "./settheory/cardinality/infinite.qmd"
+        - "./settheory/cardinality/denumerable.qmd"
+      - section: "**Number Systems**"
+        contents:
+        - "./settheory/numbers/fractions.qmd"
+        - "./settheory/numbers/nonneg-rationals.qmd"
+        - "./settheory/numbers/rationals.qmd"
+        - "./settheory/numbers/cauchy.qmd"
+        - "./settheory/numbers/reals.qmd"
+        - "./settheory/numbers/continuum.qmd"
+      - section: "**Ordinal Numbers**"
+        contents:
+        - "./settheory/ordinals/wellordered.qmd"
+        - "./settheory/ordinals/similarity.qmd"
+        - "./settheory/ordinals/comparability.qmd"
+        - "./settheory/ordinals/transinduction.qmd"
+        - "./settheory/ordinals/transrecursion.qmd"
+        - "./settheory/ordinals/replacement.qmd"
+        - "./settheory/ordinals/ordinals.qmd"
+        - "./settheory/ordinals/ordinal-sets.qmd"
+        - "./settheory/ordinals/burali-forti.qmd"
+        - "./settheory/ordinals/arithmetic.qmd"
+        - "./settheory/ordinals/infinite-ops.qmd"
+        - "./settheory/ordinals/summary.qmd"
+      - section: "**Cardinal Numbers**"
+        contents:
+        - "./settheory/cardinality/cardinal.qmd"
+        - "./settheory/cardinality/cardarith.qmd"
+        - "./settheory/cardinality/cardorder.qmd"
+        - "./settheory/cardinality/finitecard.qmd"
+        - "./settheory/cardinality/alephs.qmd"
+        - "./settheory/cardinality/continuum-hyp.qmd"
+      - section: "**Axiom of Choice**"
+        contents:
+        - "./settheory/choice/choice.qmd"
+        - "./settheory/choice/applications.qmd"
+        - "./settheory/choice/numeration.qmd"
+        - "./settheory/choice/zorn.qmd"
+        - "./settheory/choice/wellordering-thm.qmd"
+        - "./settheory/choice/cardcomparability.qmd"
+        - "./settheory/choice/hausdorff.qmd"
+        - "./settheory/choice/teichmuller-tukey.qmd"
+        - "./settheory/choice/independence.qmd"
+        - "./settheory/choice/implies-choice.qmd"
+
+    - title: "Elementary Geometry"
+      contents:
+      - "./elementarygeo/intro.qmd"
+      - section: "**Introduction**"
+        contents:
+        - "./elementarygeo/intro/fot.qmd"
+        - "./elementarygeo/intro/axioms.qmd"
+      - section: "**Axiomatic Development**"
+        contents:
+        - "./elementarygeo/axiomatic-development/congruence.qmd"
+        - "./elementarygeo/axiomatic-development/betweenness.qmd"
+        - "./elementarygeo/axiomatic-development/series.qmd"
+        - "./elementarygeo/axiomatic-development/colinearity.qmd"
+        - "./elementarygeo/axiomatic-development/connectivity.qmd"
+        - "./elementarygeo/axiomatic-development/segment-comparison.qmd"
+        - "./elementarygeo/axiomatic-development/rays.qmd"
+        - "./elementarygeo/axiomatic-development/midpoints.qmd"
+        - "./elementarygeo/axiomatic-development/orthogonality.qmd"
+        - "./elementarygeo/axiomatic-development/sides.qmd"
+      # - section: "**Hyperbolic Geometry**"
+      #   contents:
+      #   - "./elementarygeo/hyperbolic/intro.qmd"
+      #   - "./elementarygeo/hyperbolic/axiom.qmd"
+      #   - "./elementarygeo/hyperbolic/maps.qmd"
+      #   - "./elementarygeo/hyperbolic/parallels.qmd"
+      #   - "./elementarygeo/hyperbolic/triangles.qmd"
+      #   - "./elementarygeo/hyperbolic/circles.qmd"
+      #   - "./elementarygeo/hyperbolic/ideal.qmd"
+      #   - "./elementarygeo/hyperbolic/block.qmd"
+      #   - "./elementarygeo/hyperbolic/changes.qmd"
+      - "./elementarygeo/intro/appendA.qmd"
 
 theme:
   light: flatly
@@ -112,6 +248,7 @@ theme:
 format:
   html:
     css: styles.css
+    include-after-body: _includes/knowl.html
     header-includes: |
       <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/fonts.css">
     mainfont: 'Computer Modern Serif'

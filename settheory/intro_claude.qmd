@@ -1,0 +1,188 @@
+---
+title: "Set Theory (Claude draft)"
+format:
+  html:
+    toc: false
+    html-math-method: katex
+---
+
+Since the late 19th century mathematics as a subject has shifted into an axiomatic discipline. We lay out a number of axioms, which are statements we choose to be true, and build theorems using only deductions form those statements.
+
+Zermelo-Frankel set theory is one such collection of axioms which has been so successful that the results from nearly all fields of mathematics, from algebra to analysis to geometry, can be formulated using only the axioms it provides.
+
+In this section of the website we cover Zermelo-Frankel set theory, developed by Ernst Zermelo and Abraham Fraenkel in the early 20th century, with the added axiom of choice. This system is known as $ZFC$, and has become the standard axiomatization for mathematics. Topics include properties of sets, functions and relations, and ordinal and cardinal numbers.
+
+## Table of Contents
+
+- Axioms and Operations
+  - Axiom of Extension
+  - Subsets
+  - Axiom schema of Specification
+  - Individuals and Sets
+  - The Empty Set
+  - Axiom of Pairing
+  - Axiom of Union
+  - Set Operations
+  - Complements and De Morgan's Laws
+  - Symmetric Difference
+  - Definition by Abstraction
+  - Families of Sets
+  - Axiom of Powerset
+  - Ordered Pairs
+  - Cartesian Sets
+  - Axiom of Regularity
+  - Summary of Axioms
+- Relations and Functions
+  - Relations
+  - Operations on Relations
+  - Properties of Relations
+  - Equivalence Relations and Partitions
+  - Ordering Relations
+  - Bounds and Special Elements
+  - Initial Segments
+  - Well-orderings
+  - Functions
+  - Restrictions and Extensions
+  - Families
+  - Inverses and Composites
+- Natural Numbers
+  - Axiom of Infinity
+  - Mathematical Induction
+  - Peano Axioms
+  - Transitive Sets
+  - Recursion Theorem
+  - Arithmetic
+  - Ordering of the Natural Numbers
+  - Sequences and n-tuples
+- Equinumerosity
+  - Equinumerosity
+  - Equinumerosity Arithmetic
+  - Equinumerosity Ordering
+  - Cantor's Theorem
+  - Finite Sets
+  - Definitions of Finiteness
+  - Infinite Sets
+  - Denumerable Sets
+- Number Systems
+  - Fractions
+  - Non-negative Rational Numbers
+  - Rational Numbers
+  - Cauchy Sequences
+  - Real Numbers
+  - Power of the Continuum
+- Ordinal Numbers
+  - Well-ordered Sets
+  - Similarity
+  - Comparability of Well-orderings
+  - Transfinite Induction
+  - Transfinite Recursion
+  - Axiom schema of Replacement
+  - Ordinal Numbers
+  - Sets of Ordinals
+  - Burali-Forti Paradox
+  - Ordinal Arithmetic
+  - Infinite Sums and Products
+  - Revised Summary of Axioms
+- Cardinal Numbers
+  - Cardinal Numbers
+  - Cardinal Arithmetic
+  - Ordering of Cardinals
+  - Finite Cardinals
+  - Alephs
+  - Continuum Hypothesis
+- Axiom of Choice
+  - Axiom of Choice
+  - Applications of Choice
+  - Numeration Theorem
+  - Zorn's Lemma
+  - Well-ordering Theorem
+  - Comparability of Cardinals
+  - Hausdorff Maximal Principle
+  - Teichmuller-Tukey Lemma
+  - Independence of Choice
+  - Axioms which Imply Choice
+
+::: {.callout-note collapse="true"}
+## Coverage check
+
+**Halmos, *Naive Set Theory* (1960)**
+
+| § | Title | Page | Part |
+|---|---|---|---|
+| 1 | The Axiom of Extension | 1 | Axioms and Operations |
+| 2 | The Axiom of Specification | 4 | Axioms and Operations |
+| 3 | Unordered Pairs | 8 | Axioms and Operations |
+| 4 | Unions and Intersections | 12 | Axioms and Operations |
+| 5 | Complements and Powers | 17 | Axioms and Operations |
+| 6 | Ordered Pairs | 22 | Axioms and Operations |
+| 7 | Relations | 26 | Relations and Functions |
+| 8 | Functions | 30 | Relations and Functions |
+| 9 | Families | 34 | Axioms and Operations; Relations and Functions |
+| 10 | Inverses and Composites | 38 | Relations and Functions |
+| 11 | Numbers | 42 | Natural Numbers |
+| 12 | The Peano Axioms | 46 | Natural Numbers |
+| 13 | Arithmetic | 50 | Natural Numbers; Equinumerosity |
+| 14 | Order | 54 | Relations and Functions |
+| 15 | The Axiom of Choice | 59 | Equinumerosity; Axiom of Choice |
+| 16 | Zorn's Lemma | 62 | Axiom of Choice |
+| 17 | Well Ordering | 66 | Ordinal Numbers; Axiom of Choice |
+| 18 | Transfinite Recursion | 70 | Ordinal Numbers |
+| 19 | Ordinal Numbers | 74 | Ordinal Numbers |
+| 20 | Sets of Ordinal Numbers | 78 | Ordinal Numbers |
+| 21 | Ordinal Arithmetic | 81 | Ordinal Numbers |
+| 22 | The Schröder–Bernstein Theorem | 86 | Equinumerosity; Axiom of Choice |
+| 23 | Countable Sets | 90 | Equinumerosity |
+| 24 | Cardinal Arithmetic | 94 | Cardinal Numbers |
+| 25 | Cardinal Numbers | 99 | Cardinal Numbers |
+
+**Suppes, *Axiomatic Set Theory* (1960)**
+
+| § | Title | Page | Part |
+|---|---|---|---|
+| 1.1 | Set Theory and the Foundations of Mathematics | 1 | — |
+| 1.2 | Logic and Notation | 3 | — |
+| 1.3 | Axiom Schema of Abstraction and Russell's Paradox | 5 | — |
+| 1.4 | More Paradoxes | 8 | — |
+| 1.5 | Preview of Axioms | 12 | — |
+| 2.1 | Preliminaries: Formulas and Definitions | 14 | — |
+| 2.2 | Axioms of Extensionality and Separation | 19 | Axioms and Operations |
+| 2.3 | Intersection, Union, and Difference of Sets | 24 | Axioms and Operations |
+| 2.4 | Pairing Axiom and Ordered Pairs | 30 | Axioms and Operations |
+| 2.5 | Definition by Abstraction | 33 | Axioms and Operations |
+| 2.6 | Sum Axiom and Families of Sets | 37 | Axioms and Operations |
+| 2.7 | Power Set Axiom | 46 | Axioms and Operations |
+| 2.8 | Cartesian Product of Sets | 49 | Axioms and Operations |
+| 2.9 | Axiom of Regularity | 53 | Axioms and Operations |
+| 2.10 | Summary of Axioms | 56 | Axioms and Operations |
+| 3.1 | Operations on Binary Relations | 57 | Relations and Functions |
+| 3.2 | Ordering Relations | 68 | Relations and Functions |
+| 3.3 | Equivalence Relations and Partitions | 80 | Relations and Functions |
+| 3.4 | Functions | 86 | Relations and Functions |
+| 4.1 | Equipollence | 91 | Equinumerosity |
+| 4.2 | Finite Sets | 98 | Equinumerosity |
+| 4.3 | Cardinal Numbers | 109 | Cardinal Numbers |
+| 4.4 | Finite Cardinals | 121 | Natural Numbers; Cardinal Numbers |
+| 5.1 | Definition and General Properties of Ordinals | 127 | Ordinal Numbers |
+| 5.2 | Finite Ordinals and Recursive Definitions | 135 | Natural Numbers |
+| 5.3 | Denumerable Sets | 150 | Equinumerosity |
+| 6.1 | Introduction | 159 | Number Systems |
+| 6.2 | Fractions | 161 | Number Systems |
+| 6.3 | Non-negative Rational Numbers | 166 | Number Systems |
+| 6.4 | Rational Numbers | 170 | Number Systems |
+| 6.5 | Cauchy Sequences of Rational Numbers | 174 | Number Systems |
+| 6.6 | Real Numbers | 181 | Number Systems |
+| 6.7 | Sets of the Power of the Continuum | 189 | Number Systems; Cardinal Numbers |
+| 7.1 | Transfinite Induction and Definition by Transfinite Recursion | 195 | Ordinal Numbers |
+| 7.2 | Elements of Ordinal Arithmetic | 205 | Ordinal Numbers |
+| 7.3 | Cardinal Numbers Again and Alephs | 224 | Cardinal Numbers |
+| 7.4 | Well-Ordered Sets | 230 | Ordinal Numbers |
+| 7.5 | Revised Summary of Axioms | 237 | Ordinal Numbers |
+| 8.1 | Some Applications of the Axiom of Choice | 239 | Axiom of Choice |
+| 8.2 | Equivalents of the Axiom of Choice | 243 | Axiom of Choice |
+| 8.3 | Axioms Which Imply the Axiom of Choice | 251 | Axiom of Choice |
+:::
+
+## References
+
+- Halmos, Paul R. *Naive Set Theory*. Van Nostrand, 1960.
+- Suppes, Patrick. *Axiomatic Set Theory*. Van Nostrand, 1960.

@@ -259,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./qmd/content/index.html"> 
+    <a class="nav-link" href="./content/index.html"> 
 <span class="menu-text">Content</span></a>
   </li>  
 </ul>
@@ -307,17 +307,27 @@ ul.task-list li input[type="checkbox"] {
 <div class="column-page">
 <section id="bio" class="level2">
 <h2 data-anchor-id="bio">Bio</h2>
-<p>Undergraduate student at the University of North Texas, majoring in mathematics.</p>
+<p>Hello! My name is Orion Jordan. I graduated with a Bachelors of Science in Mathematics from the University of North Texas in December 2026, and this is my website for math notes. Beyond math I also enjoy retro gaming and coin collecting.</p>
 </section>
 <section id="current-project" class="level2">
 <h2 data-anchor-id="current-project">Current Project</h2>
 <p>Since June 1st 2026, my current project has been an investigation into Elementary Geometry, along with formalizing Tarski’s axioms in the proof-assistant MetaMath.</p>
-<p>The notes can be found <a href="https://orionjordan.github.io/qmd/elementarygeo/intro.html">here</a>.</p>
+<p>This research also led to my first talk! I gave this as an undergraduate research talk at the University of North Texas, about proving the butterfly theorem within Elementary Geometry.</p>
+<p>The notes can be found <a href="https://orionjordan.github.io/elementarygeo/intro.html">here</a>.</p>
 <p>The formalization can be found <a href="https://github.com/OrionJordan/MetaMath/tree/main">here</a>.</p>
+</section>
+<section id="talks" class="level2">
+<h2 data-anchor-id="talks">Talks</h2>
+<p><strong>Elementary Geometry</strong>, UNT Student Talks and Research Seminar (STaRS), Friday, November 13, 2026.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/stars-talk-elementary-geometry.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Poster for Orion Jordan's STaRS talk, Elementary Geometry, on Friday, November 13, 3:00PM to 3:30PM in GAB 438. Faculty recommender: Dr. Lior Fishman." width="450"></p>
+</figure>
+</div>
 </section>
 <section id="website" class="level2">
 <h2 data-anchor-id="website">Website</h2>
-<p>This is my attempt at a good looking website giving math notes in a format that resembles formal mathematics. The goal is to have each section start with a list of axioms, and build them into some subject. Along with this some miscellaneous math projects, like my preparation for the integration bee, will be hosted here!</p>
+<p>The website is definitely scattered, as it has been for the last few years. No sections are complete and notes probably contain hundreds of typos and missing pages.</p>
 
 
 </section>
@@ -325,6 +335,239 @@ ul.task-list li input[type="checkbox"] {
 </main></div>
 </div>
  <!-- /main -->
+<!--
+  Knowls: PreTeXt-style inline previews of referenced results.
+
+  Usage in a .qmd file:
+    1. Give the result an id:     ::: {.callout-note #monotone-conv icon="false"}
+    2. Link to it with .knowl:    [Theorem](#monotone-conv){.knowl}
+                                  [Lemma](../sequences/convergence.qmd#bounded){.knowl}
+  Same-page links to a callout become knowls even without {.knowl}.
+  Clicking opens a copy of the result below the paragraph; clicking again closes it.
+  Ctrl/Cmd/middle-click still follows the link normally.
+-->
+<style>
+  a.knowl {
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    border-radius: 2px;
+    padding: 0 1px;
+    cursor: pointer;
+  }
+  a.knowl:hover,
+  a.knowl.knowl-open {
+    background-color: rgba(var(--bs-primary-rgb), 0.12);
+  }
+  .knowl-output {
+    margin: 0.4rem 0 1rem;
+    padding: 0.6rem 0.75rem 0.3rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.35rem;
+    background-color: rgba(var(--bs-body-color-rgb), 0.03);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    animation: knowl-in 0.18s ease-out;
+  }
+  li > .knowl-output,
+  td > .knowl-output {
+    margin-top: 0.4rem;
+  }
+  .knowl-content > .callout {
+    margin: 0;
+  }
+  .knowl-content > :last-child {
+    margin-bottom: 0;
+  }
+  .knowl-footer {
+    text-align: right;
+    font-size: 0.8em;
+    margin-top: 0.3rem;
+  }
+  .knowl-footer a {
+    text-decoration: none;
+  }
+  .knowl-error {
+    color: var(--bs-danger);
+    margin: 0;
+  }
+  @keyframes knowl-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+  }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  const pageCache = new Map();
+  const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+  let katexLoading = null;
+
+  // Treat /a/b.html, /a/b and /a/b/ (index) as the same page.
+  function samePath(p, q) {
+    const norm = (s) => s.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "");
+    return norm(p) === norm(q);
+  }
+
+  function isKnowl(a) {
+    if (a.classList.contains("knowl")) return true;
+    // Quarto may rewrite "#id" into an absolute URL, so compare resolved URLs.
+    const url = new URL(a.href, location.href);
+    if (url.hash.length < 2 || url.origin !== location.origin || !samePath(url.pathname, location.pathname)) return false;
+    const t = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    return !!(t && t.classList.contains("callout"));
+  }
+
+  async function findTarget(a) {
+    const url = new URL(a.getAttribute("href"), location.href);
+    const id = decodeURIComponent(url.hash.slice(1));
+    if (!id) throw new Error("link has no #id");
+    if (url.origin === location.origin && samePath(url.pathname, location.pathname)) {
+      return { el: document.getElementById(id), url, external: false };
+    }
+    const pageUrl = url.href.split("#")[0];
+    if (!pageCache.has(pageUrl)) {
+      pageCache.set(pageUrl, fetch(pageUrl).then((r) => {
+        if (!r.ok) throw new Error(r.status + " " + r.statusText);
+        return r.text();
+      }).then((html) => new DOMParser().parseFromString(html, "text/html")));
+    }
+    const doc = await pageCache.get(pageUrl);
+    return { el: doc.getElementById(id), url, external: true };
+  }
+
+  // Copy the target, removing anything that would clash with the host page.
+  function cleanClone(el, baseUrl, external) {
+    const c = el.cloneNode(true);
+    c.removeAttribute("id");
+    c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    c.querySelectorAll(".anchorjs-link, .callout-btn-toggle").forEach((n) => n.remove());
+    // Show collapsed callouts (e.g. proofs) expanded and non-togglable.
+    c.querySelectorAll(".callout-collapse").forEach((n) => n.classList.remove("collapse"));
+    c.querySelectorAll("[data-bs-toggle]").forEach((n) => {
+      n.removeAttribute("data-bs-toggle");
+      n.removeAttribute("data-bs-target");
+      n.removeAttribute("onclick");
+      n.style.cursor = "default";
+    });
+    if (external) {
+      // Make relative links and images point where they did on the source page.
+      c.querySelectorAll("[href]").forEach((n) => n.setAttribute("href", new URL(n.getAttribute("href"), baseUrl).href));
+      c.querySelectorAll("[src]").forEach((n) => n.setAttribute("src", new URL(n.getAttribute("src"), baseUrl).href));
+    }
+    return c;
+  }
+
+  function loadKatex() {
+    if (window.katex) return Promise.resolve();
+    if (!katexLoading) {
+      katexLoading = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = KATEX + "katex.min.css";
+        document.head.appendChild(css);
+        const s = document.createElement("script");
+        s.src = KATEX + "katex.min.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    return katexLoading;
+  }
+
+  // Math fetched from another page arrives as raw TeX; typeset it here.
+  async function typeset(box) {
+    const spans = Array.from(box.querySelectorAll("span.math"))
+      .filter((s) => !s.querySelector(".katex, mjx-container"));
+    if (!spans.length) return;
+    const texOf = (s) => s.textContent.trim().replace(/^\\[([]/, "").replace(/\\[)\]]$/, "");
+    if (!window.katex && window.MathJax && MathJax.typesetPromise) {
+      spans.forEach((s) => {
+        const tex = texOf(s);
+        s.textContent = s.classList.contains("display") ? "\\[" + tex + "\\]" : "\\(" + tex + "\\)";
+      });
+      await MathJax.typesetPromise([box]);
+      return;
+    }
+    try { await loadKatex(); } catch (e) { return; }
+    spans.forEach((s) => {
+      katex.render(texOf(s), s, {
+        displayMode: s.classList.contains("display"),
+        throwOnError: false,
+      });
+    });
+  }
+
+  function placeBox(a, box) {
+    const block = a.closest("p, li, dd, td, th, blockquote, h1, h2, h3, h4, h5, h6, figcaption") || a.parentElement;
+    if (block.matches("li, dd, td, th")) {
+      block.appendChild(box);
+      return;
+    }
+    let ref = block;
+    while (ref.nextElementSibling && ref.nextElementSibling.classList.contains("knowl-output")) {
+      ref = ref.nextElementSibling;
+    }
+    ref.after(box);
+  }
+
+  async function toggle(a) {
+    if (a._knowl) {
+      a._knowl.remove();
+      a._knowl = null;
+      a.classList.remove("knowl-open");
+      return;
+    }
+    const box = document.createElement("div");
+    box.className = "knowl-output";
+    const content = document.createElement("div");
+    content.className = "knowl-content";
+    box.appendChild(content);
+    a._knowl = box;
+    a.classList.add("knowl-open");
+    placeBox(a, box);
+
+    try {
+      const { el, url, external } = await findTarget(a);
+      if (!el) throw new Error("no element with id \"" + url.hash.slice(1) + "\"");
+      content.appendChild(cleanClone(el, url, external));
+      const footer = document.createElement("div");
+      footer.className = "knowl-footer";
+      const go = document.createElement("a");
+      go.href = url.href;
+      go.textContent = "in context →";
+      footer.appendChild(go);
+      box.appendChild(footer);
+      if (external) await typeset(box);
+    } catch (err) {
+      const p = document.createElement("p");
+      p.className = "knowl-error";
+      p.textContent = "Could not load this reference (" + err.message + ").";
+      content.appendChild(p);
+    }
+  }
+
+  // Style same-page links to callouts as knowls, even without {.knowl}.
+  function markLinks() {
+    document.querySelectorAll("main a[href]:not(.knowl)").forEach((a) => {
+      if (isKnowl(a)) a.classList.add("knowl");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", markLinks);
+  } else {
+    markLinks();
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.closest(".knowl-footer") || !isKnowl(a)) return;
+    e.preventDefault();
+    toggle(a);
+  });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

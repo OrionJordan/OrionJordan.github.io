@@ -1,0 +1,11 @@
+---
+title: "Colinearity"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+## Properties of Colinearity
+
+## Five Segment Configuration

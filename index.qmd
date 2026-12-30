@@ -20,20 +20,25 @@ css: styles.css
 
 ## Bio
 
-Undergraduate student at the University of North Texas,
-majoring in mathematics.
+Hello! My name is Orion Jordan. I graduated with a Bachelors of Science in Mathematics from the University of North Texas in December 2026, and this is my website for math notes. Beyond math I also enjoy retro gaming and coin collecting.
 
 
 ## Current Project
 
 Since June 1st 2026, my current project has been an investigation into Elementary Geometry, along with formalizing Tarski's axioms in the proof-assistant MetaMath.
 
-The notes can be found [here](https://orionjordan.github.io/qmd/elementarygeo/intro.html).
+This research also led to my first talk! I gave this as an undergraduate research talk at the University of North Texas, about proving the butterfly theorem within Elementary Geometry.
+
+The notes can be found [here](https://orionjordan.github.io/elementarygeo/intro.html).
 
 The formalization can be found [here](https://github.com/OrionJordan/MetaMath/tree/main).
 
+## Talks
 
+**Elementary Geometry**, UNT Student Talks and Research Seminar (STaRS), Friday, November 13, 2026.
+
+![](images/stars-talk-elementary-geometry.png){width=450 fig-align="center" fig-alt="Poster for Orion Jordan's STaRS talk, Elementary Geometry, on Friday, November 13, 3:00PM to 3:30PM in GAB 438. Faculty recommender: Dr. Lior Fishman."}
 
 ## Website
 
-This is my attempt at a good looking website giving math notes in a format that resembles formal mathematics. The goal is to have each section start with a list of axioms, and build them into some subject. Along with this some miscellaneous math projects, like my preparation for the integration bee, will be hosted here!
+The website is definitely scattered, as it has been for the last few years. No sections are complete and notes probably contain hundreds of typos and missing pages.

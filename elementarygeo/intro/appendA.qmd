@@ -1,0 +1,24 @@
+---
+title: "Appendix A: Theorems of Schwabhäuser"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+---
+
+The theorems listed here very closely follow Schwabhäuser's book, although theorem numbers have been modified slightly. 
+
+## Lookup Table
+
+
+
+Satz  2.11 - Theorem 1.7
+Satz  2.12 - Theorem 1.8 
+
+Satz  3.1 - Theorem 2.1
+Satz  3.2 - Theorem 2.3
+Satz  3.3 - Theorem 2.2
+Satz  3.4 - Theorem 2.4
+
+Def   4.1 - Definition (Inner Five Segment Configuration)
+Satz  4.2 - Theorem 2.12
